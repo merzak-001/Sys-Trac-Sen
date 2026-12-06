@@ -181,7 +181,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#003799]/10 text-[#003799] flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-lg bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center font-bold">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -206,7 +206,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {/* 1. Commande d'achat liée */}
           <div className="bg-blue-50/60 border border-blue-200/80 rounded-xl p-4 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#003799]">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
               <ShoppingCart className="w-4 h-4" />
               <span>Commande Fournisseur Référente</span>
             </div>
@@ -214,7 +214,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
               <select
                 value={selectedCommandeId}
                 onChange={(e) => handleSelectCommande(e.target.value)}
-                className="w-full sm:w-96 px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium bg-white focus:ring-2 focus:ring-[#003799] focus:outline-none"
+                className="w-full sm:w-96 px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
               >
                 <option value="">(Optionnel) Choisir une commande à réceptionner...</option>
                 {commandesList.map((cmd) => (
@@ -245,7 +245,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                   value={numeroReception}
                   onChange={(e) => setNumeroReception(e.target.value)}
                   placeholder="Ex: BR-2026-001"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono font-bold text-[#003799] focus:ring-2 focus:ring-[#003799] focus:outline-none bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono font-bold text-[#2563EB] focus:ring-2 focus:ring-[#2563EB] focus:outline-none bg-white"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                   value={fournisseur}
                   onChange={(e) => setFournisseur(e.target.value)}
                   placeholder="Nom du fournisseur"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#003799] focus:outline-none bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#2563EB] focus:outline-none bg-white"
                 />
                 <datalist id="suppliers-list-create">
                   {suppliersList.map((s) => (
@@ -278,7 +278,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                   required
                   value={dateReception}
                   onChange={(e) => setDateReception(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#003799] focus:outline-none bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#2563EB] focus:outline-none bg-white"
                 />
               </div>
             </div>
@@ -293,7 +293,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="px-3 py-1.5 bg-blue-50 text-[#003799] hover:bg-blue-100 rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                className="px-3 py-1.5 bg-blue-50 text-[#2563EB] hover:bg-blue-100 rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Ajouter un article
@@ -327,7 +327,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                           value={it.code_article}
                           onChange={(e) => handleItemChange(idx, 'code_article', e.target.value)}
                           placeholder="Code"
-                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono font-semibold text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none"
+                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono font-semibold text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -337,7 +337,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                           value={it.designation_article}
                           onChange={(e) => handleItemChange(idx, 'designation_article', e.target.value)}
                           placeholder="Désignation"
-                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none"
+                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -346,7 +346,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                           value={it.numero_commande || ''}
                           onChange={(e) => handleItemChange(idx, 'numero_commande', e.target.value)}
                           placeholder="CMD"
-                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none"
+                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -355,7 +355,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                           value={it.numero_commande_sap || ''}
                           onChange={(e) => handleItemChange(idx, 'numero_commande_sap', e.target.value)}
                           placeholder="SAP"
-                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none"
+                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -366,7 +366,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                           min="0.001"
                           value={it.quantite_attendue}
                           onChange={(e) => handleItemChange(idx, 'quantite_attendue', parseFloat(e.target.value) || 0)}
-                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono font-bold text-right text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none"
+                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded font-mono font-bold text-right text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -375,7 +375,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
                           value={it.unite_mesure}
                           onChange={(e) => handleItemChange(idx, 'unite_mesure', e.target.value)}
                           placeholder="pce"
-                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded text-center text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none"
+                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded text-center text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none"
                         />
                       </td>
                       <td className="py-2.5 px-3 text-center">
@@ -405,7 +405,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
               value={remarquesAppro}
               onChange={(e) => setRemarquesAppro(e.target.value)}
               placeholder="Précisions de livraison, transporteur, état des colis..."
-              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white focus:ring-2 focus:ring-[#003799] focus:outline-none"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
             />
           </div>
 
@@ -421,7 +421,7 @@ export const CreateReceptionModal: React.FC<CreateReceptionModalProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 bg-[#003799] hover:bg-[#002b77] text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95 disabled:opacity-50"
+              className="px-5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95 disabled:opacity-50"
             >
               <Check className="w-4 h-4" />
               {submitting ? 'Création en cours...' : 'Créer le Bon de Réception'}

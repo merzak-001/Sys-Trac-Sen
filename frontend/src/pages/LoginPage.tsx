@@ -49,8 +49,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onLoginSuccess, s
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#002566] via-[#003799] to-[#001740] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 border border-white/20 animate-in fade-in zoom-in-95 duration-200">
+    <div className="min-h-screen bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0B1120] flex items-center justify-center p-4">
+      <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl max-w-md w-full p-8 border border-slate-200/60 animate-in fade-in zoom-in-95 duration-200">
         {/* Brand Header */}
         <div className="text-center mb-6">
           <img
@@ -61,7 +61,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onLoginSuccess, s
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
-          <h1 className="text-2xl font-black text-[#003799] tracking-tight">
+          <h1 className="text-2xl font-black text-[#2563EB] tracking-tight">
             SystemTracabilie
           </h1>
           <p className="text-xs text-slate-500 font-medium mt-1">
@@ -118,7 +118,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onLoginSuccess, s
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Ex: appro, technique, magasin, admin"
-                className="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003799]/20 focus:border-[#003799] font-medium"
+                className="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] font-medium"
               />
             </div>
           </div>
@@ -133,7 +133,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onLoginSuccess, s
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003799]/20 focus:border-[#003799] font-medium"
+                className="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] font-medium"
               />
             </div>
           </div>
@@ -141,10 +141,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onLoginSuccess, s
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-[#003799] hover:bg-[#002566] text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-900/30 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
+            className="w-full py-3 bg-[#2563EB] hover:bg-[#1E40AF] text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-900/30 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
           >
             <span>{loading ? 'Connexion...' : 'Se Connecter à Sensus'}</span>
-            <ArrowRight className="w-4 h-4 text-[#72D54A]" />
+            <ArrowRight className="w-4 h-4 text-[#10B981]" />
           </button>
         </form>
 

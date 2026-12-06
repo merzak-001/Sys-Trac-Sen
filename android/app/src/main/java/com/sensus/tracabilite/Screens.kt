@@ -34,9 +34,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 
-val SensusBlue = Color(0xFF003799)
-val SensusBlueDark = Color(0xFF002566)
-val SensusGreen = Color(0xFF72D54A)
+val SensusBlue = Color(0xFF2563EB)
+val SensusBlueDark = Color(0xFF0F172A)
+val SensusGreen = Color(0xFF10B981)
 
 @Composable
 fun StatusPill(statut: String) {
@@ -344,6 +344,12 @@ fun MainShellScreen(
                         label = { Text("Palettes", fontSize = 11.sp) }
                     )
                     NavigationBarItem(
+                        selected = currentTab == "sortie",
+                        onClick = { currentTab = "sortie" },
+                        icon = { Icon(Icons.Default.Outbox, contentDescription = null) },
+                        label = { Text("Sortie OF", fontSize = 11.sp) }
+                    )
+                    NavigationBarItem(
                         selected = currentTab == "dashboard",
                         onClick = { currentTab = "dashboard" },
                         icon = { Icon(Icons.Default.BarChart, contentDescription = null) },
@@ -376,6 +382,7 @@ fun MainShellScreen(
                         onOpenScanner = onOpenScanner
                     )
                     "palettes" -> PalettesBody()
+                    "sortie" -> SortieOfScreen(user = user)
                     "dashboard" -> DashboardTabView()
                     "commandes" -> CatalogTabsView("commandes")
                     "articles" -> CatalogTabsView("articles")

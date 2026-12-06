@@ -108,6 +108,9 @@ export interface Article {
   code: string;
   name: string;
   unite_mesure?: string;
+  type_emballage_defaut?: string | null;
+  contenance_defaut?: number | null;
+  atelier_autorise?: string | null;
   date_created: string;
   date_updated: string;
 }
@@ -147,6 +150,52 @@ export interface Commande {
   lignes?: LigneCommande[];
 }
 
+export interface PaletteLigne {
+  id: number;
+  palette_id: number;
+  article_code: string;
+  designation?: string;
+  lot_fournisseur: string;
+  lot_source: 'FOURNISSEUR' | 'INTERNE';
+  type_emballage: string;
+  contenance_unitaire: number;
+  unite_base: string;
+  qte_initiale_base: number;
+  qte_restante_base: number;
+  atelier_autorise?: string | null;
+}
+
+export interface OrdreFabrication {
+  id: number;
+  numero_of: string;
+  atelier: string;
+  quantite_of: number;
+  unite: string;
+  statut: 'EN_COURS' | 'CLOTURE';
+  cree_par?: string;
+  date_creation: string;
+  qte_sortie_totale?: number;
+  nb_sorties?: number;
+}
+
+export interface MouvementSortie {
+  id: number;
+  of_id?: number;
+  numero_of?: string;
+  palette_id: number;
+  code_palette?: string;
+  palette_ligne_id: number;
+  article_code: string;
+  lot_fournisseur: string;
+  atelier_destination: string;
+  mode_sortie: 'PALETTE' | 'EMBALLAGE' | 'UNITE_BASE';
+  qte_emballage_sortie?: number | null;
+  qte_base_sortie: number;
+  unite_base: string;
+  operateur?: string;
+  date_sortie: string;
+}
+
 export interface PaletteItem {
   id: number;
   code_palette: string;
@@ -157,7 +206,7 @@ export interface PaletteItem {
   designation?: string;
   fournisseur?: string;
   quantite: number;
-  statut: 'DISPONIBLE' | 'SORTI_PRODUCTION' | 'REBUT';
+  statut: 'DISPONIBLE' | 'PARTIELLE' | 'SORTIE' | 'BLOQUE_REBUT' | 'SORTI_PRODUCTION' | 'REBUT';
   emplacement?: string;
   date_entree_magasin: string;
   date_sortie?: string;
@@ -167,6 +216,7 @@ export interface PaletteItem {
   remarques?: string;
   code_qr_data?: string;
   jours_en_magasin?: number;
+  lignes?: PaletteLigne[];
 }
 
 export interface CaisseItem {

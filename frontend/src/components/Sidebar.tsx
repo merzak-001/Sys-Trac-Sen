@@ -59,23 +59,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [currentUser.full_name]);
 
   return (
-    <aside className="w-64 bg-[#003799] text-white flex flex-col justify-between flex-shrink-0 h-screen sticky top-0 shadow-xl select-none z-20">
+    <aside className="w-64 bg-gradient-to-b from-[#0F172A] via-[#111827] to-[#0B1120] text-slate-100 flex flex-col justify-between flex-shrink-0 h-screen sticky top-0 border-r border-slate-800/80 shadow-2xl select-none z-20">
       <div>
         {/* Brand Header */}
-        <div className="p-4 border-b border-blue-800/60 flex flex-col items-center text-center">
+        <div className="p-5 border-b border-slate-800/80 flex flex-col items-center text-center bg-white/[0.02]">
           <img 
             src="/assets/sensus-int-logo-white&green-rgb.svg" 
             alt="Sensus" 
-            className="h-10 w-auto object-contain mb-2.5"
+            className="h-9 w-auto object-contain mb-2.5"
             onError={(e) => {
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
-          <div className="font-bold text-sm tracking-wide text-white leading-tight">
-            Système de Traçabilité
+          <div className="font-bold text-sm tracking-tight text-white leading-tight">
+            SystemTracabilie
           </div>
-          <div className="text-[10px] uppercase tracking-wider text-[#72D54A] font-semibold mt-1">
-            Sensus International
+          <div className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold mt-1">
+            Sensus • Traçabilité 4.0
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Package className="w-4 h-4 text-[#72D54A]" />
+                  <Package className="w-4 h-4 text-[#10B981]" />
                   <span>Bons de Réception</span>
                 </div>
                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-200 border border-blue-700/50">
@@ -113,11 +113,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Boxes className="w-4 h-4 text-[#72D54A]" />
+                  <Boxes className="w-4 h-4 text-[#10B981]" />
                   <span>Disponible pour Sortie</span>
                 </div>
                 {typeof disponibleCount === 'number' && disponibleCount > 0 && (
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#72D54A] text-[#002566] font-bold">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#10B981] text-[#1E40AF] font-bold">
                     {disponibleCount}
                   </span>
                 )}
@@ -148,11 +148,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   onClick={() => onViewChange('new_reception')}
                   className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all ${
                     currentView === 'new_reception'
-                      ? 'bg-[#72D54A] text-[#002566] font-bold shadow-md'
+                      ? 'bg-[#10B981] text-[#1E40AF] font-bold shadow-md'
                       : 'text-blue-100 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <PlusCircle className={`w-4 h-4 ${currentView === 'new_reception' ? 'text-[#002566]' : 'text-[#72D54A]'}`} />
+                  <PlusCircle className={`w-4 h-4 ${currentView === 'new_reception' ? 'text-[#1E40AF]' : 'text-[#10B981]'}`} />
                   <span>Créer Réception (Appro)</span>
                 </button>
               )}
@@ -215,7 +215,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     : 'text-blue-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <ShoppingCart className="w-4 h-4 text-[#72D54A]" />
+                <ShoppingCart className="w-4 h-4 text-[#10B981]" />
                 <span>Commandes</span>
               </button>
 
@@ -289,7 +289,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={onExportExcel}
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-all text-left"
               >
-                <FileSpreadsheet className="w-4 h-4 text-[#72D54A]" />
+                <FileSpreadsheet className="w-4 h-4 text-[#10B981]" />
                 <span>Exporter Excel (2026)</span>
               </button>
             </div>
@@ -301,7 +301,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="p-3 border-t border-blue-800/80 bg-blue-950/40">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-full bg-[#72D54A] text-[#002566] font-bold text-xs flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#10B981] text-[#1E40AF] font-bold text-xs flex items-center justify-center flex-shrink-0">
               {cleanFullName.charAt(0).toUpperCase()}
             </div>
             <div className="overflow-hidden">

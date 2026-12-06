@@ -64,7 +64,7 @@ export const MagasinQueuePage: React.FC<MagasinQueuePageProps> = ({
                   onClick={() => onRowClick(b)}
                   className="hover:bg-purple-50/40 cursor-pointer transition-colors"
                 >
-                  <td className="py-3 px-3.5 font-bold font-mono text-[#003799]">{b.numero_reception}</td>
+                  <td className="py-3 px-3.5 font-bold font-mono text-[#2563EB]">{b.numero_reception}</td>
                   <td className="py-3 px-3.5 text-slate-600">
                     {b.date_reception ? new Date(b.date_reception).toLocaleDateString('fr-FR') : '--'}
                   </td>
@@ -72,7 +72,7 @@ export const MagasinQueuePage: React.FC<MagasinQueuePageProps> = ({
                   <td className="py-3 px-3.5">
                     {(b.sample_items || []).map((it, idx) => (
                       <span key={idx} className="inline-block bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 mr-1 mb-1 text-[11px] font-mono">
-                        <strong className="text-[#003799]">{it.code_article}</strong> {it.designation_article} ({Number(it.quantite_attendue).toLocaleString('fr-FR')} {it.unite_mesure})
+                        <strong className="text-[#2563EB]">{it.code_article}</strong> {it.designation_article} ({Number(it.quantite_attendue).toLocaleString('fr-FR')} {it.unite_mesure})
                       </span>
                     ))}
                   </td>
@@ -89,10 +89,10 @@ export const MagasinQueuePage: React.FC<MagasinQueuePageProps> = ({
                       {onOpenScannerModal && (
                         <button
                           onClick={() => onOpenScannerModal(b)}
-                          className="px-3 py-1.5 bg-[#003799] hover:bg-[#002566] text-white rounded-lg font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all active:scale-95"
+                          className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#1E40AF] text-white rounded-lg font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all active:scale-95"
                           title="Ouvrir le scanner caméra pour pointer les caisses par QR code"
                         >
-                          <QrCode className="w-3.5 h-3.5 text-[#72D54A]" />
+                          <QrCode className="w-3.5 h-3.5 text-[#10B981]" />
                           <span>Scanner Caisses</span>
                         </button>
                       )}

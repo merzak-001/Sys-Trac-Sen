@@ -294,21 +294,153 @@ object ApiClient {
         val list = mutableListOf<PaletteItem>()
         for (i in 0 until arr.length()) {
             val o = arr.getJSONObject(i)
+            list.add(parsePaletteObj(o, i))
+        }
+        return list
+    }
+
+    private fun parsePaletteObj(o: JSONObject, fallbackIdx: Int = 0): PaletteItem {
+        val lignesArr = o.optJSONArray("lignes")
+        val lignes = mutableListOf<PaletteLigne>()
+        if (lignesArr != null) {
+            for (j in 0 until lignesArr.length()) {
+                val lo = lignesArr.getJSONObject(j)
+                lignes.add(
+                    PaletteLigne(
+                        id = lo.optInt("id", j),
+                        paletteId = lo.optInt("palette_id", o.optInt("id", 0)),
+                        articleCode = lo.optString("article_code"),
+                        designation = lo.optString("designation"),
+                        lotFournisseur = lo.optString("lot_fournisseur"),
+                        lotSource = lo.optString("lot_source", "FOURNISSEUR"),
+                        typeEmballage = lo.optString("type_emballage", "CARTON"),
+                        contenanceUnitaire = lo.optDouble("contenance_unitaire", 1.0),
+                        uniteBase = lo.optString("unite_base", "pce"),
+                        qteInitialeBase = lo.optDouble("qte_initiale_base", 0.0),
+                        qteRestanteBase = lo.optDouble("qte_restante_base", 0.0),
+                        atelierAutorise = lo.optString("atelier_autorise", "")
+                    )
+                )
+            }
+        }
+        return PaletteItem(
+            id = o.optInt("id", fallbackIdx),
+            codePalette = o.optString("code_palette"),
+            numeroReception = o.optString("numero_reception"),
+            articleCode = o.optString("article_code").ifBlank { o.optString("code_article") },
+            designation = o.optString("designation").ifBlank { o.optString("designation_article") },
+            fournisseur = o.optString("fournisseur"),
+            quantite = o.optDouble("quantite", 0.0),
+            emplacement = o.optString("emplacement", "Zone Magasin"),
+            statut = o.optString("statut", "DISPONIBLE"),
+            lignes = lignes
+        )
+    }
+
+    suspend fun getPaletteByCode(code: String): PaletteItem {
+        val enc = URLEncoder.encode(code.trim(), "UTF-8")
+        val raw = requestRaw("GET", "/api/palettes/code/$enc")
+        val obj = JSONObject(raw).getJSONObject("palette")
+        return parsePaletteObj(obj)
+    }
+
+    suspend fun getSapSummary(bonId: Int): List<SapSummaryItem> {
+        val raw = requestRaw("GET", "/api/receptions/$bonId/sap-summary")
+        val arr = toJsonArray(raw, "summary")
+        val list = mutableListOf<SapSummaryItem>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
             list.add(
-                PaletteItem(
-                    id = o.optInt("id", i),
-                    codePalette = o.optString("code_palette"),
-                    numeroReception = o.optString("numero_reception"),
-                    articleCode = o.optString("article_code").ifBlank { o.optString("code_article") },
-                    designation = o.optString("designation").ifBlank { o.optString("designation_article") },
-                    fournisseur = o.optString("fournisseur"),
-                    quantite = o.optDouble("quantite", 0.0),
-                    emplacement = o.optString("emplacement", "Zone Magasin"),
-                    statut = o.optString("statut", "DISPONIBLE")
+                SapSummaryItem(
+                    codeArticle = o.optString("code_article"),
+                    designationArticle = o.optString("designation_article"),
+                    uniteMesure = o.optString("unite_mesure", "pce"),
+                    quantiteAttendue = o.optDouble("quantite_attendue", 0.0),
+                    quantiteVerifiee = o.optDouble("quantite_verifiee", 0.0),
+                    ecart = o.optDouble("ecart", 0.0)
                 )
             )
         }
         return list
+    }
+
+    suspend fun getOrdresFabrication(): List<OrdreFabrication> {
+        val raw = requestRaw("GET", "/api/of")
+        val arr = toJsonArray(raw, "ofs")
+        val list = mutableListOf<OrdreFabrication>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            list.add(
+                OrdreFabrication(
+                    id = o.optInt("id", i),
+                    numeroOf = o.optString("numero_of"),
+                    atelier = o.optString("atelier"),
+                    quantiteOf = o.optDouble("quantite_of", 0.0),
+                    unite = o.optString("unite", "pce"),
+                    statut = o.optString("statut", "EN_COURS"),
+                    qteSortieTotale = o.optDouble("qte_sortie_totale", 0.0)
+                )
+            )
+        }
+        return list
+    }
+
+    suspend fun createOrdreFabrication(numeroOf: String, atelier: String, quantite: Double, unite: String, creePar: String): OrdreFabrication {
+        val body = JSONObject()
+            .put("numero_of", numeroOf)
+            .put("atelier", atelier)
+            .put("quantite_of", quantite)
+            .put("unite", unite)
+            .put("cree_par", creePar)
+        val raw = requestRaw("POST", "/api/of", body)
+        val o = JSONObject(raw).getJSONObject("of")
+        return OrdreFabrication(
+            id = o.optInt("id"),
+            numeroOf = o.optString("numero_of"),
+            atelier = o.optString("atelier"),
+            quantiteOf = o.optDouble("quantite_of", 0.0),
+            unite = o.optString("unite", "pce"),
+            statut = o.optString("statut", "EN_COURS"),
+            qteSortieTotale = 0.0
+        )
+    }
+
+    suspend fun createSortie(
+        ofId: Int?,
+        numeroOf: String?,
+        atelierDestination: String,
+        paletteId: Int,
+        paletteLigneId: Int,
+        modeSortie: String,
+        quantite: Double?,
+        operateur: String
+    ) {
+        val body = JSONObject()
+            .put("of_id", ofId ?: JSONObject.NULL)
+            .put("numero_of", numeroOf ?: JSONObject.NULL)
+            .put("atelier_destination", atelierDestination)
+            .put("palette_id", paletteId)
+            .put("palette_ligne_id", paletteLigneId)
+            .put("mode_sortie", modeSortie)
+            .put("quantite", quantite ?: JSONObject.NULL)
+            .put("operateur", operateur)
+        requestRaw("POST", "/api/sorties", body)
+    }
+
+    suspend fun cancelTechnique(bonId: Int, user: User) {
+        val body = JSONObject()
+            .put("user_id", user.id)
+            .put("user_nom", user.fullName)
+            .put("role", user.role)
+        requestRaw("POST", "/api/receptions/$bonId/cancel-technique", body)
+    }
+
+    suspend fun cancelMagasin(bonId: Int, user: User) {
+        val body = JSONObject()
+            .put("user_id", user.id)
+            .put("user_nom", user.fullName)
+            .put("role", user.role)
+        requestRaw("POST", "/api/receptions/$bonId/cancel-magasin", body)
     }
 
     suspend fun updatePaletteEmplacement(paletteId: Int, emplacement: String) {

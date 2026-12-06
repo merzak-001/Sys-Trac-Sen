@@ -248,9 +248,9 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
     <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden flex flex-col max-h-[96vh]">
         {/* Header */}
-        <div className="bg-[#003799] text-white p-4 sm:p-5 flex items-center justify-between shadow-md">
+        <div className="bg-[#2563EB] text-white p-4 sm:p-5 flex items-center justify-between shadow-md">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#72D54A]">
+            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#10B981]">
               <QrCode className="w-6 h-6" />
             </div>
             <div>
@@ -258,7 +258,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
                 <h2 className="text-base sm:text-lg font-bold tracking-tight">
                   Pointage & Scan des Caisses
                 </h2>
-                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#72D54A] text-[#002566]">
+                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#10B981] text-[#1E40AF]">
                   Bon N° {bon.numero_reception}
                 </span>
               </div>
@@ -274,7 +274,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
               className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition"
               title={soundEnabled ? 'Désactiver le son du scanner' : 'Activer le son du scanner'}
             >
-              {soundEnabled ? <Volume2 className="w-4 h-4 text-[#72D54A]" /> : <VolumeX className="w-4 h-4 text-slate-300" />}
+              {soundEnabled ? <Volume2 className="w-4 h-4 text-[#10B981]" /> : <VolumeX className="w-4 h-4 text-slate-300" />}
             </button>
             <button
               onClick={() => {
@@ -292,9 +292,9 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
         <div className="bg-slate-50 p-4 border-b border-slate-200">
           <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#003799]" />
+              <Layers className="w-4 h-4 text-[#2563EB]" />
               <span>Progression du Pointage :</span>
-              <span className="text-[#003799] font-black text-sm">
+              <span className="text-[#2563EB] font-black text-sm">
                 {totalCaisses} / {expectedCaisses} Caisses
               </span>
             </div>
@@ -307,7 +307,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
           <div className="w-full bg-slate-200 h-3 rounded-full overflow-hidden shadow-inner">
             <div
               className={`h-full transition-all duration-300 rounded-full ${
-                progressPercent >= 100 ? 'bg-[#72D54A]' : 'bg-[#003799]'
+                progressPercent >= 100 ? 'bg-[#10B981]' : 'bg-[#2563EB]'
               }`}
               style={{ width: `${progressPercent}%` }}
             />
@@ -315,7 +315,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
 
           {/* Feedback Status Alert */}
           {lastScanned && (
-            <div className="mt-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-100/70 text-[#003799] border border-blue-200 animate-in fade-in">
+            <div className="mt-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-100/70 text-[#2563EB] border border-blue-200 animate-in fade-in">
               {lastScanned}
             </div>
           )}
@@ -327,7 +327,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
             onClick={() => setActiveTab('scan')}
             className={`flex-1 py-3 text-center border-b-2 flex items-center justify-center gap-2 transition ${
               activeTab === 'scan'
-                ? 'border-[#003799] text-[#003799] bg-white'
+                ? 'border-[#2563EB] text-[#2563EB] bg-white'
                 : 'border-transparent text-slate-500 hover:text-slate-800 bg-slate-50'
             }`}
           >
@@ -338,7 +338,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
             onClick={() => setActiveTab('simulator')}
             className={`flex-1 py-3 text-center border-b-2 flex items-center justify-center gap-2 transition ${
               activeTab === 'simulator'
-                ? 'border-[#003799] text-[#003799] bg-white'
+                ? 'border-[#2563EB] text-[#2563EB] bg-white'
                 : 'border-transparent text-slate-500 hover:text-slate-800 bg-slate-50'
             }`}
           >
@@ -357,13 +357,13 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
 
                 {!scanning && (
                   <div className="p-6 text-center space-y-3">
-                    <Camera className="w-12 h-12 text-[#72D54A] mx-auto opacity-80" />
+                    <Camera className="w-12 h-12 text-[#10B981] mx-auto opacity-80" />
                     <p className="text-xs text-slate-300 max-w-xs">
                       Activez la caméra de votre smartphone ou tablette pour pointer chaque caisse en continu.
                     </p>
                     <button
                       onClick={startCamera}
-                      className="px-6 py-2.5 bg-[#72D54A] hover:bg-[#63bd40] text-[#002566] rounded-xl font-bold text-xs shadow-lg transition active:scale-95 inline-flex items-center gap-2"
+                      className="px-6 py-2.5 bg-[#10B981] hover:bg-[#63bd40] text-[#1E40AF] rounded-xl font-bold text-xs shadow-lg transition active:scale-95 inline-flex items-center gap-2"
                     >
                       <Camera className="w-4 h-4" />
                       <span>Démarrer le Scanner</span>
@@ -411,9 +411,9 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <button
                     onClick={() => handleProcessQr(`${articleCode};LOT-2026-A42;504;CS-${Date.now().toString().slice(-4)}`)}
-                    className="p-3 bg-white border border-slate-300 hover:border-[#003799] hover:bg-blue-50/50 rounded-xl text-left transition shadow-xs group"
+                    className="p-3 bg-white border border-slate-300 hover:border-[#2563EB] hover:bg-blue-50/50 rounded-xl text-left transition shadow-xs group"
                   >
-                    <div className="font-bold text-xs text-[#003799] group-hover:underline">
+                    <div className="font-bold text-xs text-[#2563EB] group-hover:underline">
                       + Scanner Caisse (Lot A42)
                     </div>
                     <div className="text-[11px] text-slate-500 mt-0.5">
@@ -423,9 +423,9 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
 
                   <button
                     onClick={() => handleProcessQr(`${articleCode};LOT-2026-A42;504;CS-${Date.now().toString().slice(-4)}`)}
-                    className="p-3 bg-white border border-slate-300 hover:border-[#003799] hover:bg-blue-50/50 rounded-xl text-left transition shadow-xs group"
+                    className="p-3 bg-white border border-slate-300 hover:border-[#2563EB] hover:bg-blue-50/50 rounded-xl text-left transition shadow-xs group"
                   >
-                    <div className="font-bold text-xs text-[#003799] group-hover:underline">
+                    <div className="font-bold text-xs text-[#2563EB] group-hover:underline">
                       + Scanner Caisse Suivante (Lot A42)
                     </div>
                     <div className="text-[11px] text-slate-500 mt-0.5">
@@ -490,7 +490,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
           {/* Grouped Lots Breakdown Cards */}
           <div>
             <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#72D54A]" />
+              <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
               <span>Répartition par Lot Fournisseur ({lots.length} lot{lots.length > 1 ? 's' : ''}) :</span>
             </h4>
 
@@ -549,7 +549,7 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
                 <tbody className="divide-y divide-slate-100 font-mono">
                   {caisses.map((c, idx) => (
                     <tr key={c.id} className="hover:bg-slate-50">
-                      <td className="py-1.5 px-3 font-bold text-[#003799]">
+                      <td className="py-1.5 px-3 font-bold text-[#2563EB]">
                         {c.code_caisse}
                       </td>
                       <td className="py-1.5 px-3 font-semibold text-slate-800">
@@ -600,11 +600,11 @@ export const CaisseScannerModal: React.FC<CaisseScannerModalProps> = ({
               disabled={validating || totalCaisses === 0}
               className={`px-6 py-2.5 rounded-xl font-bold text-xs shadow-md transition flex items-center justify-center gap-2 w-full sm:w-auto ${
                 totalCaisses > 0
-                  ? 'bg-[#003799] hover:bg-[#002566] text-white active:scale-95'
+                  ? 'bg-[#2563EB] hover:bg-[#1E40AF] text-white active:scale-95'
                   : 'bg-slate-300 text-slate-500 cursor-not-allowed'
               }`}
             >
-              <Check className="w-4 h-4 text-[#72D54A]" />
+              <Check className="w-4 h-4 text-[#10B981]" />
               <span>{validating ? 'Validation en cours...' : 'Valider Entrée Magasin'}</span>
             </button>
           </div>

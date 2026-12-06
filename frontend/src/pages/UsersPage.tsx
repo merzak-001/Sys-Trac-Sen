@@ -26,16 +26,16 @@ export const UsersPage: React.FC<UsersPageProps> = ({
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Users className="w-5 h-5 text-[#003799]" />
+          <Users className="w-5 h-5 text-[#2563EB]" />
           <h2 className="text-sm font-bold text-slate-800">
             Gestion des Utilisateurs & Droits d'Accès
           </h2>
         </div>
         <button
           onClick={onAddUserClick}
-          className="px-3 py-1.5 bg-[#003799] hover:bg-[#002566] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+          className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#1E40AF] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
         >
-          <UserPlus className="w-4 h-4 text-[#72D54A]" />
+          <UserPlus className="w-4 h-4 text-[#10B981]" />
           <span>Nouvel Utilisateur</span>
         </button>
       </div>
@@ -57,10 +57,10 @@ export const UsersPage: React.FC<UsersPageProps> = ({
             {users.map((u) => (
               <tr key={u.id} className="hover:bg-slate-50">
                 <td className="py-3 px-4 text-center font-bold text-slate-400">{u.id}</td>
-                <td className="py-3 px-4 font-mono font-bold text-[#003799]">{u.username}</td>
+                <td className="py-3 px-4 font-mono font-bold text-[#2563EB]">{u.username}</td>
                 <td className="py-3 px-4 font-medium text-slate-800">{u.full_name}</td>
                 <td className="py-3 px-4">
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-[#003799]">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-[#2563EB]">
                     {(roleDisplay as any)[u.role] || u.role}
                   </span>
                 </td>
@@ -82,7 +82,7 @@ export const UsersPage: React.FC<UsersPageProps> = ({
                   <div className="flex items-center justify-end gap-1.5">
                     <button
                       onClick={() => onEditUserClick(u)}
-                      className="p-1 rounded text-slate-500 hover:text-[#003799] hover:bg-slate-100 transition-colors"
+                      className="p-1 rounded text-slate-500 hover:text-[#2563EB] hover:bg-slate-100 transition-colors"
                       title="Modifier"
                     >
                       <Edit className="w-4 h-4" />

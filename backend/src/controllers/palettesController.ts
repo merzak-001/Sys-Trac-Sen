@@ -15,7 +15,7 @@ export async function getPalettesDisponibles(req: Request, res: Response) {
              p.operateur_magasin, p.remarques, p.code_qr_data,
              DATEDIFF(day, p.date_entree_magasin, GETDATE()) AS jours_en_magasin
       FROM Palettes p
-      WHERE p.statut = 'DISPONIBLE'
+      WHERE p.statut IN ('DISPONIBLE', 'PARTIELLE')
     `;
 
     const request = pool.request();
@@ -54,20 +54,40 @@ export async function getPalettesDisponibles(req: Request, res: Response) {
         COALESCE(SUM(quantite), 0) AS total_quantite,
         COUNT(DISTINCT emplacement) AS total_emplacements
       FROM Palettes
-      WHERE statut = 'DISPONIBLE'
+      WHERE statut IN ('DISPONIBLE', 'PARTIELLE')
     `);
 
     // Unique emplacements list for filter dropdown
     const empRes = await pool.request().query(`
       SELECT DISTINCT emplacement 
       FROM Palettes 
-      WHERE statut = 'DISPONIBLE' AND emplacement IS NOT NULL AND LTRIM(RTRIM(emplacement)) <> ''
+      WHERE statut IN ('DISPONIBLE', 'PARTIELLE') AND emplacement IS NOT NULL AND LTRIM(RTRIM(emplacement)) <> ''
       ORDER BY emplacement ASC
     `);
 
+    const palettes = result.recordset;
+    if (palettes.length > 0) {
+      const ids = palettes.map((p: any) => Number(p.id)).filter(Boolean);
+      const lignesRes = await pool.request().query(`
+        SELECT pl.*, a.atelier_autorise
+        FROM PaletteLignes pl
+        LEFT JOIN Articles a ON UPPER(LTRIM(RTRIM(a.code))) = UPPER(LTRIM(RTRIM(pl.article_code)))
+        WHERE pl.palette_id IN (${ids.join(',')})
+        ORDER BY pl.id ASC
+      `);
+      const byPalette: Record<number, any[]> = {};
+      for (const l of lignesRes.recordset) {
+        if (!byPalette[l.palette_id]) byPalette[l.palette_id] = [];
+        byPalette[l.palette_id].push(l);
+      }
+      for (const p of palettes) {
+        p.lignes = byPalette[p.id] || [];
+      }
+    }
+
     return res.json({
       success: true,
-      palettes: result.recordset,
+      palettes,
       stats: statsRes.recordset[0] || {
         total_palettes: 0,
         total_articles: 0,

@@ -13,6 +13,7 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "mssql": "^10.0.4",
+    "system-tracabilie": "file:..",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
@@ -23,4 +24,3 @@
     "typescript": "^5.7.2"
   }
 }
-

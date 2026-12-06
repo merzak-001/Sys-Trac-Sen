@@ -84,6 +84,8 @@ export async function getReceptions(req: Request, res: Response) {
         query += ` AND b.statut = 'VALIDE_TECHNIQUE'`;
       } else if (user_role === 'appro') {
         query += ` AND b.statut != 'VALIDE_MAGASIN'`;
+      } else {
+        query += ` AND b.statut IN ('EN_ATTENTE_TECHNIQUE', 'EN_COURS_TECHNIQUE', 'VALIDE_TECHNIQUE')`;
       }
     } else if (filter_tab === 'completed') {
       query += ` AND b.statut = 'VALIDE_MAGASIN'`;

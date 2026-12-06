@@ -54,6 +54,18 @@ import {
   deleteUser
 } from '../controllers/usersController';
 import { getStats, exportExcel } from '../controllers/statsController';
+import {
+  scanPalette,
+  getSapSummary,
+  getPaletteByCode,
+  getOrdresFabrication,
+  createOrdreFabrication,
+  updateOrdreFabricationStatut,
+  createSortie,
+  getSorties,
+  cancelTechnique,
+  cancelMagasin
+} from '../controllers/step1Controller';
 
 const router = Router();
 
@@ -92,7 +104,9 @@ router.post('/receptions', createReception);
 router.put('/receptions/:id', updateReception);
 router.delete('/receptions/:id', deleteReception);
 router.post('/receptions/:id/technique', submitTechnique);
+router.post('/receptions/:id/cancel-technique', cancelTechnique);
 router.post('/receptions/:id/magasin', submitMagasin);
+router.post('/receptions/:id/cancel-magasin', cancelMagasin);
 router.post('/receptions/:id/remarques', updateRemarques);
 
 // Caisses Scanning (Pointage Magasin par Lot)
@@ -103,8 +117,18 @@ router.post('/receptions/:id/valider-caisses', validerEntreeCaisses);
 
 // Palettes (Disponible pour Sortie)
 router.get('/palettes/disponibles', getPalettesDisponibles);
+router.get('/palettes/code/:code', getPaletteByCode);
 router.get('/palettes/reception/:id', getPalettesByReception);
 router.put('/palettes/:id', updatePalette);
+
+// Step 1: Multi-line Palette Scan, SAP Summary, OF & Sorties Atelier
+router.post('/receptions/:id/scan-palette', scanPalette);
+router.get('/receptions/:id/sap-summary', getSapSummary);
+router.get('/of', getOrdresFabrication);
+router.post('/of', createOrdreFabrication);
+router.put('/of/:id', updateOrdreFabricationStatut);
+router.get('/sorties', getSorties);
+router.post('/sorties', createSortie);
 
 // Notifications
 router.get('/notifications', getNotifications);

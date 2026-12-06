@@ -65,7 +65,7 @@ export const UserModal: React.FC<UserModalProps> = ({
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
         <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            {userToEdit ? <UserCheck className="w-5 h-5 text-[#003799]" /> : <UserPlus className="w-5 h-5 text-[#003799]" />}
+            {userToEdit ? <UserCheck className="w-5 h-5 text-[#2563EB]" /> : <UserPlus className="w-5 h-5 text-[#2563EB]" />}
             <h3 className="font-bold text-sm text-slate-800">
               {userToEdit ? "Modifier l'utilisateur" : "Nouvel Utilisateur"}
             </h3>
@@ -85,7 +85,7 @@ export const UserModal: React.FC<UserModalProps> = ({
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Ex: j.dupont"
-              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#003799] disabled:bg-slate-100"
+              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#2563EB] disabled:bg-slate-100"
             />
           </div>
 
@@ -97,7 +97,7 @@ export const UserModal: React.FC<UserModalProps> = ({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Ex: Jean Dupont"
-              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#003799]"
+              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
@@ -106,7 +106,7 @@ export const UserModal: React.FC<UserModalProps> = ({
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as any)}
-              className="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-medium focus:outline-none focus:border-[#003799]"
+              className="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-medium focus:outline-none focus:border-[#2563EB]"
             >
               <option value="appro">📦 Approvisionnement</option>
               <option value="technique">🔬 Contrôle Technique</option>
@@ -122,7 +122,7 @@ export const UserModal: React.FC<UserModalProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Ex: j.dupont@sensus.com"
-              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#003799]"
+              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
@@ -136,7 +136,7 @@ export const UserModal: React.FC<UserModalProps> = ({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#003799]"
+              className="w-full border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
@@ -146,7 +146,7 @@ export const UserModal: React.FC<UserModalProps> = ({
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="w-4 h-4 text-[#003799] rounded"
+                className="w-4 h-4 text-[#2563EB] rounded"
               />
               Compte Actif (autorisé à se connecter)
             </label>
@@ -163,7 +163,7 @@ export const UserModal: React.FC<UserModalProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 bg-[#003799] hover:bg-[#002566] text-white rounded-lg font-bold transition-all shadow-sm active:scale-95 disabled:opacity-50"
+              className="px-4 py-2 bg-[#2563EB] hover:bg-[#1E40AF] text-white rounded-lg font-bold transition-all shadow-sm active:scale-95 disabled:opacity-50"
             >
               {submitting ? 'Enregistrement...' : 'Enregistrer'}
             </button>

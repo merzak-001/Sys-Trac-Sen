@@ -77,6 +77,21 @@ data class CaissesState(
     val caisses: List<CaisseItem> = emptyList()
 )
 
+data class PaletteLigne(
+    val id: Int,
+    val paletteId: Int,
+    val articleCode: String,
+    val designation: String = "",
+    val lotFournisseur: String,
+    val lotSource: String = "FOURNISSEUR",
+    val typeEmballage: String = "CARTON",
+    val contenanceUnitaire: Double = 1.0,
+    val uniteBase: String = "pce",
+    val qteInitialeBase: Double = 0.0,
+    val qteRestanteBase: Double = 0.0,
+    val atelierAutorise: String = ""
+)
+
 data class PaletteItem(
     val id: Int,
     val codePalette: String,
@@ -86,7 +101,27 @@ data class PaletteItem(
     val fournisseur: String,
     val quantite: Double,
     val emplacement: String,
-    val statut: String
+    val statut: String,
+    val lignes: List<PaletteLigne> = emptyList()
+)
+
+data class OrdreFabrication(
+    val id: Int,
+    val numeroOf: String,
+    val atelier: String,
+    val quantiteOf: Double,
+    val unite: String = "pce",
+    val statut: String = "EN_COURS",
+    val qteSortieTotale: Double = 0.0
+)
+
+data class SapSummaryItem(
+    val codeArticle: String,
+    val designationArticle: String,
+    val uniteMesure: String,
+    val quantiteAttendue: Double,
+    val quantiteVerifiee: Double,
+    val ecart: Double
 )
 
 data class DashboardStats(

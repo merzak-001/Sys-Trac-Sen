@@ -50,11 +50,65 @@ export const App: React.FC = () => {
   // Commande state for pre-filling NewReceptionPage
   const [selectedCommandeForReception, setSelectedCommandeForReception] = useState<Commande | null>(null);
 
-  // Filters for Main Table
-  const [currentFilterTab, setCurrentFilterTab] = useState<string>('all');
+  // Filters for Main Table — default to items waiting for validation
+  const [currentFilterTab, setCurrentFilterTab] = useState<string>('pending_me');
   const [search, setSearch] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<string>('TOUS');
   const [supplierFilter, setSupplierFilter] = useState<string>('TOUS');
+
+  const openTechniqueModal = async (bon: BonReception) => {
+    if (bon.lignes && bon.lignes.length > 0) {
+      setBonForTechniqueModal(bon);
+      return;
+    }
+    try {
+      const full = await api.getReceptionById(bon.id);
+      setBonForTechniqueModal(full);
+    } catch {
+      setBonForTechniqueModal(bon);
+    }
+  };
+
+  const openMagasinModal = async (bon: BonReception) => {
+    if (bon.lignes && bon.lignes.length > 0) {
+      setBonForMagasinModal(bon);
+      return;
+    }
+    try {
+      const full = await api.getReceptionById(bon.id);
+      setBonForMagasinModal(full);
+    } catch {
+      setBonForMagasinModal(bon);
+    }
+  };
+
+  const handleCancelTechnique = async (bon: BonReception) => {
+    if (!currentUser) return;
+    try {
+      await api.cancelTechnique(bon.id, currentUser);
+      showToast(`Contrôle technique annulé pour ${bon.numero_reception}.`, 'info');
+      const updated = await api.getReceptionById(bon.id);
+      setSelectedBonDetail(updated);
+      loadReceptions();
+      loadQueues();
+    } catch (err: any) {
+      showToast(err.message, 'danger');
+    }
+  };
+
+  const handleCancelMagasin = async (bon: BonReception) => {
+    if (!currentUser) return;
+    try {
+      await api.cancelMagasin(bon.id, currentUser);
+      showToast(`Réception magasin annulée pour ${bon.numero_reception}.`, 'info');
+      const updated = await api.getReceptionById(bon.id);
+      setSelectedBonDetail(updated);
+      loadReceptions();
+      loadQueues();
+    } catch (err: any) {
+      showToast(err.message, 'danger');
+    }
+  };
 
   // Modals state
   const [selectedBonDetail, setSelectedBonDetail] = useState<BonReception | null>(null);
@@ -400,8 +454,8 @@ export const App: React.FC = () => {
               }}
               onExportExcel={handleExportExcel}
               onRowClick={handleRowClick}
-              onOpenTechniqueModal={(b) => setBonForTechniqueModal(b)}
-              onOpenMagasinModal={(b) => setBonForMagasinModal(b)}
+              onOpenTechniqueModal={handleRowClick}
+              onOpenMagasinModal={handleRowClick}
               onEditReception={(b) => setBonToEdit(b)}
               onOpenCreateModal={() => {
                 setSelectedCommandeForReception(null);
@@ -443,8 +497,8 @@ export const App: React.FC = () => {
               }}
               onExportExcel={handleExportExcel}
               onRowClick={handleRowClick}
-              onOpenTechniqueModal={(b) => setBonForTechniqueModal(b)}
-              onOpenMagasinModal={(b) => setBonForMagasinModal(b)}
+              onOpenTechniqueModal={handleRowClick}
+              onOpenMagasinModal={handleRowClick}
               onEditReception={(b) => setBonToEdit(b)}
               onOpenCreateModal={() => {
                 setSelectedCommandeForReception(null);
@@ -482,7 +536,7 @@ export const App: React.FC = () => {
             <TechniqueQueuePage
               queue={techniqueQueue}
               currentUser={currentUser}
-              onOpenTechniqueModal={(b) => setBonForTechniqueModal(b)}
+              onOpenTechniqueModal={handleRowClick}
               onRowClick={handleRowClick}
             />
           )}
@@ -491,7 +545,7 @@ export const App: React.FC = () => {
             <MagasinQueuePage
               queue={magasinQueue}
               currentUser={currentUser}
-              onOpenMagasinModal={(b) => setBonForMagasinModal(b)}
+              onOpenMagasinModal={handleRowClick}
               onRowClick={handleRowClick}
             />
           )}
@@ -524,9 +578,11 @@ export const App: React.FC = () => {
         bon={selectedBonDetail}
         currentUser={currentUser}
         onClose={() => setSelectedBonDetail(null)}
-        onOpenTechniqueModal={(b) => setBonForTechniqueModal(b)}
-        onOpenMagasinModal={(b) => setBonForMagasinModal(b)}
+        onOpenTechniqueModal={openTechniqueModal}
+        onOpenMagasinModal={openMagasinModal}
         onEditReception={(b) => setBonToEdit(b)}
+        onCancelTechnique={handleCancelTechnique}
+        onCancelMagasin={handleCancelMagasin}
       />
 
       {bonToEdit && (

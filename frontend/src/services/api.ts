@@ -64,7 +64,14 @@ export const api = {
     return parseResponse(res, 'Erreur lors du chargement de l’article');
   },
 
-  async createArticle(data: { code: string; name: string; unite_mesure?: string }): Promise<Article> {
+  async createArticle(data: {
+    code: string;
+    name: string;
+    unite_mesure?: string;
+    type_emballage_defaut?: string;
+    contenance_defaut?: number | null;
+    atelier_autorise?: string;
+  }): Promise<Article> {
     const res = await fetch(`${BASE_URL}/articles`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -73,7 +80,14 @@ export const api = {
     return parseResponse(res, 'Erreur lors de la création de l’article');
   },
 
-  async updateArticle(id: number, data: { code: string; name: string; unite_mesure?: string }): Promise<Article> {
+  async updateArticle(id: number, data: {
+    code: string;
+    name: string;
+    unite_mesure?: string;
+    type_emballage_defaut?: string;
+    contenance_defaut?: number | null;
+    atelier_autorise?: string;
+  }): Promise<Article> {
     const res = await fetch(`${BASE_URL}/articles/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -357,5 +371,91 @@ export const api = {
   async deleteUser(id: number): Promise<any> {
     const res = await fetch(`${BASE_URL}/users/${id}`, { method: 'DELETE' });
     return parseResponse(res, 'Erreur lors de la suppression de l’utilisateur');
+  },
+
+  // Step 1: Multi-line Palette Scan, SAP Summary, OF & Sorties Atelier
+  async scanPalette(bonId: number, data: any): Promise<any> {
+    const res = await fetch(`${BASE_URL}/receptions/${bonId}/scan-palette`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseResponse(res, 'Erreur lors du scan palette');
+  },
+
+  async getSapSummary(bonId: number): Promise<any> {
+    const res = await fetch(`${BASE_URL}/receptions/${bonId}/sap-summary`);
+    return parseResponse(res, 'Erreur lors du chargement du résumé SAP');
+  },
+
+  async getOrdresFabrication(): Promise<any> {
+    const res = await fetch(`${BASE_URL}/of`);
+    return parseResponse(res, 'Erreur lors du chargement des OF');
+  },
+
+  async createOrdreFabrication(data: {
+    numero_of: string;
+    atelier: string;
+    quantite_of: number;
+    unite?: string;
+    cree_par?: string;
+  }): Promise<any> {
+    const res = await fetch(`${BASE_URL}/of`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseResponse(res, 'Erreur lors de la création de l’OF');
+  },
+
+  async updateOrdreFabricationStatut(id: number, statut: string): Promise<any> {
+    const res = await fetch(`${BASE_URL}/of/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ statut })
+    });
+    return parseResponse(res, 'Erreur lors de la mise à jour de l’OF');
+  },
+
+  async getSorties(): Promise<any> {
+    const res = await fetch(`${BASE_URL}/sorties`);
+    return parseResponse(res, 'Erreur lors du chargement des sorties');
+  },
+
+  async createSortie(data: {
+    of_id?: number | null;
+    numero_of?: string | null;
+    atelier_destination: string;
+    palette_id?: number;
+    code_palette?: string;
+    palette_ligne_id?: number;
+    mode_sortie: 'PALETTE' | 'EMBALLAGE' | 'UNITE_BASE';
+    quantite?: number;
+    operateur?: string;
+  }): Promise<any> {
+    const res = await fetch(`${BASE_URL}/sorties`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseResponse(res, 'Erreur lors de la sortie');
+  },
+
+  async cancelTechnique(bonId: number, user: { id: number; full_name: string; role: string }): Promise<any> {
+    const res = await fetch(`${BASE_URL}/receptions/${bonId}/cancel-technique`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: user.id, user_nom: user.full_name, role: user.role })
+    });
+    return parseResponse(res, 'Erreur lors de l’annulation du contrôle technique');
+  },
+
+  async cancelMagasin(bonId: number, user: { id: number; full_name: string; role: string }): Promise<any> {
+    const res = await fetch(`${BASE_URL}/receptions/${bonId}/cancel-magasin`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: user.id, user_nom: user.full_name, role: user.role })
+    });
+    return parseResponse(res, 'Erreur lors de l’annulation de la réception magasin');
   }
 };

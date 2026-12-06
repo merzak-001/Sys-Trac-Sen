@@ -1,5 +1,6 @@
 import React from 'react';
 import { BonReception, User } from '../types';
+import { Pagination, usePagination } from '../components/Pagination';
 import { 
   Search, 
   Download, 
@@ -51,6 +52,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
   onOpenCreateModal
 }) => {
   const role = currentUser.role;
+  const { page, setPage, totalPages, pagedItems, totalItems, pageSize } = usePagination(receptions, 15);
 
   const getStatusBadge = (statut: string) => {
     switch (statut) {
@@ -121,7 +123,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
           onClick={() => onFilterTabChange('all')}
           className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 ${
             currentFilterTab === 'all'
-              ? 'bg-[#003799] text-white shadow-sm'
+              ? 'bg-[#2563EB] text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -135,7 +137,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
           onClick={() => onFilterTabChange('pending_me')}
           className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 ${
             currentFilterTab === 'pending_me'
-              ? 'bg-[#003799] text-white shadow-sm'
+              ? 'bg-[#2563EB] text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -146,7 +148,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
           onClick={() => onFilterTabChange('completed')}
           className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 ${
             currentFilterTab === 'completed'
-              ? 'bg-[#003799] text-white shadow-sm'
+              ? 'bg-[#2563EB] text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -157,7 +159,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
           onClick={() => onFilterTabChange('issues')}
           className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 ${
             currentFilterTab === 'issues'
-              ? 'bg-[#003799] text-white shadow-sm'
+              ? 'bg-[#2563EB] text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -185,7 +187,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
                 placeholder="N° Bon, Fournisseur, Article..."
                 value={search}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs w-60 focus:outline-none focus:border-[#003799]"
+                className="pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs w-60 focus:outline-none focus:border-[#2563EB]"
               />
             </div>
 
@@ -193,7 +195,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
             <select
               value={statusFilter}
               onChange={(e) => onStatusFilterChange(e.target.value)}
-              className="py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:border-[#003799]"
+              className="py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:border-[#2563EB]"
             >
               <option value="TOUS">Tous les statuts</option>
               <option value="EN_ATTENTE_TECHNIQUE">En attente Contrôle Tech</option>
@@ -207,7 +209,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
             <select
               value={supplierFilter}
               onChange={(e) => onSupplierFilterChange(e.target.value)}
-              className="py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:border-[#003799]"
+              className="py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:outline-none focus:border-[#2563EB]"
             >
               <option value="TOUS">Tous les fournisseurs</option>
               {suppliers.map((s) => (
@@ -220,7 +222,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
               onClick={onExportExcel}
               className="py-1.5 px-3 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
             >
-              <Download className="w-3.5 h-3.5 text-[#003799]" />
+              <Download className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Excel</span>
             </button>
 
@@ -228,7 +230,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
             {onOpenCreateModal && (role === 'appro' || role === 'admin') && (
               <button
                 onClick={onOpenCreateModal}
-                className="py-1.5 px-3.5 bg-[#003799] hover:bg-[#002b77] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
+                className="py-1.5 px-3.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Nouveau Bon</span>
@@ -279,7 +281,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
                   </td>
                 </tr>
               ) : (
-                receptions.map((bon) => {
+                pagedItems.map((bon) => {
                   const canActionTech = (role === 'technique' || role === 'admin') && (bon.statut === 'EN_ATTENTE_TECHNIQUE' || bon.statut === 'EN_COURS_TECHNIQUE');
                   const canActionMag = (role === 'magasin' || role === 'admin') && bon.statut === 'VALIDE_TECHNIQUE';
 
@@ -290,7 +292,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
                       className="hover:bg-blue-50/50 cursor-pointer transition-colors"
                     >
                       {/* N° Bon */}
-                      <td className="py-3 px-3.5 font-mono font-bold text-[#003799]">
+                      <td className="py-3 px-3.5 font-mono font-bold text-[#2563EB]">
                         {bon.numero_reception}
                       </td>
 
@@ -312,7 +314,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
                       {/* Articles summary */}
                       <td className="py-3 px-3.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-[#003799] bg-blue-50 px-2 py-0.5 rounded text-[11px]">
+                          <span className="font-bold text-[#2563EB] bg-blue-50 px-2 py-0.5 rounded text-[11px]">
                             {bon.total_lignes || 0} art.
                           </span>
                         </div>
@@ -393,7 +395,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
                           {onEditReception && (
                             <button
                               onClick={() => onEditReception(bon)}
-                              className="p-1.5 text-slate-400 hover:text-[#003799] hover:bg-blue-50 rounded-lg transition"
+                              className="p-1.5 text-slate-400 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition"
                               title="Modifier ce bon de réception"
                             >
                               <Edit2 className="w-4 h-4" />
@@ -402,7 +404,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
 
                           <button
                             onClick={() => onRowClick(bon)}
-                            className="p-1.5 text-slate-400 hover:text-[#003799] hover:bg-blue-50 rounded-lg transition"
+                            className="p-1.5 text-slate-400 hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition"
                             title="Voir les détails complets"
                           >
                             <Eye className="w-4 h-4" />
@@ -416,6 +418,7 @@ export const ReceptionsPage: React.FC<ReceptionsPageProps> = ({
             </tbody>
           </table>
         </div>
+        <Pagination page={page} totalPages={totalPages} totalItems={totalItems} pageSize={pageSize} onPageChange={setPage} />
       </div>
     </div>
   );

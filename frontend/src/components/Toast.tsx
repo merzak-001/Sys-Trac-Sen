@@ -29,7 +29,7 @@ export const Toast: React.FC<ToastProps> = ({ id, message, type, onClose }) => {
     },
     info: {
       bg: 'bg-blue-50 border-blue-300 text-blue-900',
-      icon: <Info className="w-5 h-5 text-[#003799] flex-shrink-0" />
+      icon: <Info className="w-5 h-5 text-[#2563EB] flex-shrink-0" />
     }
   }[type];
 

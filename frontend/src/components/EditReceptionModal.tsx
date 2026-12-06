@@ -212,13 +212,13 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#003799]/10 text-[#003799] flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-lg bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center font-bold">
               <FileText className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
                 <span>Modification du Bon de Réception</span>
-                <span className="font-mono text-xs px-2 py-0.5 rounded bg-blue-100 text-[#003799] font-bold">
+                <span className="font-mono text-xs px-2 py-0.5 rounded bg-blue-100 text-[#2563EB] font-bold">
                   {bon.numero_reception}
                 </span>
               </h2>
@@ -239,7 +239,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
         <div className="px-4 py-2.5 bg-slate-100/90 border-b border-slate-200 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-700">Votre profil actif :</span>
-            <span className="px-2 py-0.5 rounded font-bold uppercase text-[11px] bg-[#003799] text-white">
+            <span className="px-2 py-0.5 rounded font-bold uppercase text-[11px] bg-[#2563EB] text-white">
               {role === 'appro'
                 ? 'Approvisionnement'
                 : role === 'technique'
@@ -283,8 +283,8 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   disabled={!isAppro}
                   value={numeroReception}
                   onChange={(e) => setNumeroReception(e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs font-mono font-bold focus:ring-2 focus:ring-[#003799] focus:outline-none ${
-                    isAppro ? 'bg-white border-slate-300 text-[#003799]' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
+                  className={`w-full px-3 py-2 border rounded-lg text-xs font-mono font-bold focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
+                    isAppro ? 'bg-white border-slate-300 text-[#2563EB]' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 />
               </div>
@@ -300,7 +300,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   list="suppliers-datalist"
                   value={fournisseur}
                   onChange={(e) => setFournisseur(e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isAppro ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 />
@@ -321,7 +321,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   disabled={!isAppro}
                   value={dateReception}
                   onChange={(e) => setDateReception(e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isAppro ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 />
@@ -335,7 +335,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   disabled={!isAdmin}
                   value={statut}
                   onChange={(e) => setStatut(e.target.value as any)}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs font-bold focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs font-bold focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isAdmin ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 >
@@ -362,7 +362,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   disabled={!isTech}
                   value={decisionTechnique}
                   onChange={(e) => setDecisionTechnique(e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs font-bold focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs font-bold focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isTech ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 >
@@ -384,7 +384,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   disabled={!isMag}
                   value={decisionMagasin}
                   onChange={(e) => setDecisionMagasin(e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs font-bold focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs font-bold focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isMag ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 >
@@ -407,7 +407,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAddItem}
-                  className="px-3 py-1.5 bg-blue-50 text-[#003799] hover:bg-blue-100 rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                  className="px-3 py-1.5 bg-blue-50 text-[#2563EB] hover:bg-blue-100 rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Ajouter un article
@@ -448,7 +448,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isAppro}
                           value={it.code_article}
                           onChange={(e) => handleItemChange(idx, 'code_article', e.target.value)}
-                          className={`w-full px-2 py-1 border rounded font-mono text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded font-mono text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isAppro ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -462,7 +462,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isAppro}
                           value={it.designation_article}
                           onChange={(e) => handleItemChange(idx, 'designation_article', e.target.value)}
-                          className={`w-full px-2 py-1 border rounded text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isAppro ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -475,7 +475,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isAppro}
                           value={it.numero_commande || ''}
                           onChange={(e) => handleItemChange(idx, 'numero_commande', e.target.value)}
-                          className={`w-full px-2 py-1 border rounded font-mono text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded font-mono text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isAppro ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -488,7 +488,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isAppro}
                           value={it.numero_commande_sap || ''}
                           onChange={(e) => handleItemChange(idx, 'numero_commande_sap', e.target.value)}
-                          className={`w-full px-2 py-1 border rounded font-mono text-xs focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded font-mono text-xs focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isAppro ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -503,7 +503,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isAppro}
                           value={it.quantite_attendue}
                           onChange={(e) => handleItemChange(idx, 'quantite_attendue', parseFloat(e.target.value) || 0)}
-                          className={`w-full px-2 py-1 border rounded text-xs text-right font-mono font-bold focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded text-xs text-right font-mono font-bold focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isAppro ? 'bg-white border-slate-300 text-slate-900' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -519,7 +519,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           value={it.quantite_recue_magasin != null ? it.quantite_recue_magasin : ''}
                           onChange={(e) => handleItemChange(idx, 'quantite_recue_magasin', e.target.value === '' ? null : parseFloat(e.target.value))}
                           placeholder="--"
-                          className={`w-full px-2 py-1 border rounded text-xs text-right font-mono font-bold focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded text-xs text-right font-mono font-bold focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isMag ? 'bg-white border-slate-300 text-purple-950' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -532,7 +532,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isAppro}
                           value={it.unite_mesure}
                           onChange={(e) => handleItemChange(idx, 'unite_mesure', e.target.value)}
-                          className={`w-full px-2 py-1 border rounded text-xs text-center focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded text-xs text-center focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isAppro ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -546,7 +546,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isTech}
                           value={it.defauts_trouves || 0}
                           onChange={(e) => handleItemChange(idx, 'defauts_trouves', parseInt(e.target.value, 10) || 0)}
-                          className={`w-full px-2 py-1 border rounded text-xs text-center font-bold focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-2 py-1 border rounded text-xs text-center font-bold focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isTech ? 'bg-white border-slate-300 text-rose-700' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         />
@@ -558,7 +558,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isTech}
                           value={it.statut_technique || 'EN_ATTENTE'}
                           onChange={(e) => handleItemChange(idx, 'statut_technique', e.target.value)}
-                          className={`w-full px-1.5 py-1 border rounded text-[11px] focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-1.5 py-1 border rounded text-[11px] focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isTech ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         >
@@ -575,7 +575,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                           disabled={!isMag}
                           value={it.statut_magasin || 'EN_ATTENTE'}
                           onChange={(e) => handleItemChange(idx, 'statut_magasin', e.target.value)}
-                          className={`w-full px-1.5 py-1 border rounded text-[11px] focus:ring-1 focus:ring-[#003799] focus:outline-none ${
+                          className={`w-full px-1.5 py-1 border rounded text-[11px] focus:ring-1 focus:ring-[#2563EB] focus:outline-none ${
                             isMag ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-600 cursor-not-allowed'
                           }`}
                         >
@@ -623,7 +623,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   value={remarquesAppro}
                   onChange={(e) => setRemarquesAppro(e.target.value)}
                   placeholder={isAppro ? 'Notes approvisionnement...' : 'Aucune remarque appro'}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isAppro ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 />
@@ -639,7 +639,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   value={remarquesTechnique}
                   onChange={(e) => setRemarquesTechnique(e.target.value)}
                   placeholder={isTech ? 'Notes contrôle technique...' : 'Aucune remarque technique'}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isTech ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 />
@@ -655,7 +655,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
                   value={remarquesMagasin}
                   onChange={(e) => setRemarquesMagasin(e.target.value)}
                   placeholder={isMag ? 'Notes magasin...' : 'Aucune remarque magasin'}
-                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#003799] focus:outline-none ${
+                  className={`w-full px-3 py-2 border rounded-lg text-xs focus:ring-2 focus:ring-[#2563EB] focus:outline-none ${
                     isMag ? 'bg-white border-slate-300' : 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
                   }`}
                 />
@@ -718,7 +718,7 @@ export const EditReceptionModal: React.FC<EditReceptionModalProps> = ({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#003799] hover:bg-[#002b77] text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95 disabled:opacity-50"
+                className="px-5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95 disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 {saving ? 'Enregistrement...' : 'Enregistrer les modifications'}

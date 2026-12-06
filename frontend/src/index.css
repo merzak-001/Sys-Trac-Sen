@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --sensus-blue: #003799;
-  --sensus-blue-dark: #002566;
-  --sensus-blue-light: #e8f0fe;
-  --sensus-green: #72D54A;
-  --sensus-green-dark: #55b331;
+  --sensus-blue: #2563eb;
+  --sensus-blue-dark: #1d4ed8;
+  --sensus-blue-light: #eff6ff;
+  --sensus-green: #10b981;
+  --sensus-green-dark: #059669;
   --sensus-green-light: #ecfdf5;
   --sensus-warning: #f59e0b;
   --sensus-danger: #ef4444;
   --sensus-bg: #f8fafc;
   --sensus-card: #ffffff;
-  --sensus-text: #1e293b;
+  --sensus-text: #0f172a;
   --sensus-text-muted: #64748b;
   --sensus-border: #e2e8f0;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--sensus-bg);
   color: var(--sensus-text);
   overflow-x: hidden;

@@ -160,6 +160,46 @@ fun BonDetailScreen(
                                     Text("Saisie Magasin Manuelle", fontWeight = FontWeight.Bold)
                                 }
                             }
+                            if ((user.role == "technique" || user.role == "admin") &&
+                                (b.statut == "VALIDE_TECHNIQUE" || b.statut == "NON_CONFORME")
+                            ) {
+                                OutlinedButton(
+                                    onClick = {
+                                        scope.launch {
+                                            try {
+                                                ApiClient.cancelTechnique(b.id, user)
+                                                onChanged()
+                                                reload()
+                                            } catch (_: Exception) { }
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFDC2626)),
+                                    modifier = Modifier.fillMaxWidth().height(44.dp)
+                                ) {
+                                    Text("Annuler Contrôle Technique", fontWeight = FontWeight.Bold)
+                                }
+                            }
+                            if ((user.role == "magasin" || user.role == "admin") &&
+                                (b.statut == "VALIDE_MAGASIN" || b.statut == "ECART_MAGASIN")
+                            ) {
+                                OutlinedButton(
+                                    onClick = {
+                                        scope.launch {
+                                            try {
+                                                ApiClient.cancelMagasin(b.id, user)
+                                                onChanged()
+                                                reload()
+                                            } catch (_: Exception) { }
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFDC2626)),
+                                    modifier = Modifier.fillMaxWidth().height(44.dp)
+                                ) {
+                                    Text("Annuler Réception Magasin", fontWeight = FontWeight.Bold)
+                                }
+                            }
                         }
                     }
                 }

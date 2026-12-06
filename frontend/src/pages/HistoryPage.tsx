@@ -12,7 +12,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ receptions, onRowClick
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <History className="w-5 h-5 text-[#003799]" />
+          <History className="w-5 h-5 text-[#2563EB]" />
           <h2 className="text-sm font-bold text-slate-800">
             Journal Global d'Audit & Traçabilité des Réceptions
           </h2>
@@ -33,12 +33,12 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ receptions, onRowClick
                 className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/50 cursor-pointer transition-all flex items-start justify-between gap-4"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-blue-100 text-[#003799] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-blue-100 text-[#2563EB] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     REC
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-xs text-[#003799]">
+                      <span className="font-bold text-xs text-[#2563EB]">
                         Bon N° {b.numero_reception}
                       </span>
                       <span className="text-[11px] text-slate-500 font-medium">

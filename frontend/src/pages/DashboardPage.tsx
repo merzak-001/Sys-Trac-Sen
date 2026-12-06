@@ -16,10 +16,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ stats }) => {
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Bons Réception</div>
-            <div className="text-2xl font-black text-[#003799] mt-1">{stats.total_bons}</div>
+            <div className="text-2xl font-black text-[#2563EB] mt-1">{stats.total_bons}</div>
             <div className="text-[11px] text-slate-400 mt-0.5">{stats.total_articles} articles enregistrés</div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#003799] flex items-center justify-center">
+          <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center">
             <Package className="w-6 h-6" />
           </div>
         </div>
@@ -63,12 +63,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ stats }) => {
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">Durée Moyenne Contrôle Technique</div>
-            <div className="text-3xl font-black text-[#003799] mt-2">
+            <div className="text-3xl font-black text-[#2563EB] mt-2">
               {stats.duree_moyenne_jours} <span className="text-sm font-semibold text-slate-500">jour(s)</span>
             </div>
             <div className="text-xs text-slate-400 mt-1">Indicateur de réactivité Contrôle Technique (OS-Technique)</div>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#003799] flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#2563EB] flex items-center justify-center">
             <Clock className="w-7 h-7" />
           </div>
         </div>

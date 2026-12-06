@@ -8,7 +8,7 @@ export async function getArticles(req: Request, res: Response) {
     const request = pool.request();
 
     let query = `
-      SELECT id, code, name, unite_mesure, date_created, date_updated
+      SELECT id, code, name, unite_mesure, type_emballage_defaut, contenance_defaut, atelier_autorise, date_created, date_updated
       FROM Articles
       WHERE 1=1
     `;
@@ -34,7 +34,7 @@ export async function getArticleById(req: Request, res: Response) {
     const pool = await getPool();
     const result = await pool.request()
       .input('id', sql.Int, id)
-      .query(`SELECT id, code, name, unite_mesure, date_created, date_updated FROM Articles WHERE id = @id`);
+      .query(`SELECT id, code, name, unite_mesure, type_emballage_defaut, contenance_defaut, atelier_autorise, date_created, date_updated FROM Articles WHERE id = @id`);
 
     if (result.recordset.length === 0) {
       return res.status(404).json({ error: 'Article non trouvé' });
@@ -49,7 +49,7 @@ export async function getArticleById(req: Request, res: Response) {
 
 export async function createArticle(req: Request, res: Response) {
   try {
-    const { code, name, unite_mesure } = req.body;
+    const { code, name, unite_mesure, type_emballage_defaut, contenance_defaut, atelier_autorise } = req.body;
     if (!code || !name) {
       return res.status(400).json({ error: 'Code et nom (désignation) requis' });
     }
@@ -73,10 +73,13 @@ export async function createArticle(req: Request, res: Response) {
       .input('code', sql.NVarChar, cleanCode)
       .input('name', sql.NVarChar, cleanName)
       .input('unite_mesure', sql.NVarChar, cleanUnite)
+      .input('type_emb', sql.NVarChar, type_emballage_defaut ? String(type_emballage_defaut).trim().toUpperCase() : null)
+      .input('cont_def', sql.Decimal(18, 3), contenance_defaut ? Number(contenance_defaut) : null)
+      .input('atelier', sql.NVarChar, atelier_autorise ? String(atelier_autorise).trim() : null)
       .query(`
-        INSERT INTO Articles (code, name, unite_mesure, date_created, date_updated)
+        INSERT INTO Articles (code, name, unite_mesure, type_emballage_defaut, contenance_defaut, atelier_autorise, date_created, date_updated)
         OUTPUT INSERTED.*
-        VALUES (@code, @name, @unite_mesure, GETDATE(), GETDATE())
+        VALUES (@code, @name, @unite_mesure, @type_emb, @cont_def, @atelier, GETDATE(), GETDATE())
       `);
 
     return res.status(201).json(insertResult.recordset[0]);
@@ -89,7 +92,7 @@ export async function createArticle(req: Request, res: Response) {
 export async function updateArticle(req: Request, res: Response) {
   try {
     const id = parseInt(req.params.id, 10);
-    const { code, name, unite_mesure } = req.body;
+    const { code, name, unite_mesure, type_emballage_defaut, contenance_defaut, atelier_autorise } = req.body;
 
     if (!code || !name) {
       return res.status(400).json({ error: 'Code et nom requis' });
@@ -116,9 +119,14 @@ export async function updateArticle(req: Request, res: Response) {
       .input('code', sql.NVarChar, cleanCode)
       .input('name', sql.NVarChar, cleanName)
       .input('unite_mesure', sql.NVarChar, cleanUnite)
+      .input('type_emb', sql.NVarChar, type_emballage_defaut ? String(type_emballage_defaut).trim().toUpperCase() : null)
+      .input('cont_def', sql.Decimal(18, 3), contenance_defaut ? Number(contenance_defaut) : null)
+      .input('atelier', sql.NVarChar, atelier_autorise ? String(atelier_autorise).trim() : null)
       .query(`
         UPDATE Articles
-        SET code = @code, name = @name, unite_mesure = @unite_mesure, date_updated = GETDATE()
+        SET code = @code, name = @name, unite_mesure = @unite_mesure,
+            type_emballage_defaut = @type_emb, contenance_defaut = @cont_def,
+            atelier_autorise = @atelier, date_updated = GETDATE()
         OUTPUT INSERTED.*
         WHERE id = @id
       `);

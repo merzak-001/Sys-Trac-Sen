@@ -228,7 +228,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Retour à la liste des réceptions</span>
           </button>
-          <h2 className="text-xl font-bold text-[#003799] flex items-center gap-2">
+          <h2 className="text-xl font-bold text-[#2563EB] flex items-center gap-2">
             <span>Créer un Bon de Réception</span>
             <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
               Étape 1 : Approvisionnement
@@ -255,8 +255,8 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
         {/* Section 1: Commande Selector */}
         <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-[#003799] uppercase tracking-wider flex items-center gap-2">
-              <ShoppingCart className="w-4 h-4 text-[#72D54A]" />
+            <h3 className="text-xs font-bold text-[#2563EB] uppercase tracking-wider flex items-center gap-2">
+              <ShoppingCart className="w-4 h-4 text-[#10B981]" />
               1. Sélectionner une Commande (Remplissage Automatique)
             </h3>
             {loadingCommandes && (
@@ -269,7 +269,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
               <select
                 value={selectedCommandeId}
                 onChange={(e) => handleSelectCommande(e.target.value)}
-                className="w-full border-2 border-blue-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#003799] shadow-sm transition"
+                className="w-full border-2 border-blue-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#2563EB] shadow-sm transition"
               >
                 <option value="">-- Choisir une commande dans la liste (ou saisie manuelle) --</option>
                 {commandesList.map((cmd) => (
@@ -309,7 +309,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
               placeholder="Ex: 5002220194 ou BR-45761005"
               value={numeroReception}
               onChange={(e) => setNumeroReception(e.target.value)}
-              className="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm font-bold text-[#003799] focus:outline-none focus:border-[#003799]"
+              className="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm font-bold text-[#2563EB] focus:outline-none focus:border-[#2563EB]"
             />
             <p className="text-[11px] text-slate-400 mt-1">Numéro unique de la réception / Bon de livraison.</p>
           </div>
@@ -324,7 +324,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
               placeholder="Ex: SLR INDUSTRIE"
               value={fournisseur}
               onChange={(e) => setFournisseur(e.target.value)}
-              className="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#003799]"
+              className="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#2563EB]"
             />
             <p className="text-[11px] text-slate-400 mt-1">Nom du fournisseur (rempli automatiquement avec la commande).</p>
           </div>
@@ -338,7 +338,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
               required
               value={dateReception}
               onChange={(e) => setDateReception(e.target.value)}
-              className="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#003799]"
+              className="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#2563EB]"
             />
             <p className="text-[11px] text-slate-400 mt-1">Date effective de l'arrivage physique.</p>
           </div>
@@ -353,7 +353,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
             placeholder="Précisez l'état des colis, transporteur, palettes, observations particulières..."
             value={remarquesAppro}
             onChange={(e) => setRemarquesAppro(e.target.value)}
-            className="w-full border border-slate-300 rounded-lg p-3 text-sm text-slate-800 focus:outline-none focus:border-[#003799]"
+            className="w-full border border-slate-300 rounded-lg p-3 text-sm text-slate-800 focus:outline-none focus:border-[#2563EB]"
           />
         </div>
 
@@ -362,7 +362,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                <Package className="w-4 h-4 text-[#003799]" />
+                <Package className="w-4 h-4 text-[#2563EB]" />
                 Articles reçus ({items.length}) — Ajustez les quantités reçues
               </h3>
               <p className="text-xs text-slate-500">
@@ -374,7 +374,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
               onClick={addItemRow}
               className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
             >
-              <Plus className="w-3.5 h-3.5 text-[#003799]" />
+              <Plus className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Ajouter un article</span>
             </button>
           </div>
@@ -388,7 +388,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
                   <th className="py-2.5 px-3">Désignation</th>
                   <th className="py-2.5 px-3 w-32">N° Commande</th>
                   <th className="py-2.5 px-3 w-32">Réf SAP</th>
-                  <th className="py-2.5 px-3 w-36 text-right bg-blue-100/60 text-[#003799]">
+                  <th className="py-2.5 px-3 w-36 text-right bg-blue-100/60 text-[#2563EB]">
                     Qté Reçue <span className="text-[10px] lowercase">(ajuster)</span>
                   </th>
                   <th className="py-2.5 px-3 w-20 text-center">Unité</th>
@@ -407,7 +407,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
                         value={it.code_article}
                         onChange={(e) => handleItemChange(idx, 'code_article', e.target.value)}
                         placeholder="Ex: 48115600"
-                        className="w-full border border-slate-300 rounded px-2 py-1 font-mono font-bold text-[#003799] focus:outline-none focus:border-[#003799]"
+                        className="w-full border border-slate-300 rounded px-2 py-1 font-mono font-bold text-[#2563EB] focus:outline-none focus:border-[#2563EB]"
                       />
                     </td>
                     <td className="py-2.5 px-3">
@@ -416,7 +416,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
                         value={it.designation_article}
                         onChange={(e) => handleItemChange(idx, 'designation_article', e.target.value)}
                         placeholder="Ex: tête laiton"
-                        className="w-full border border-slate-300 rounded px-2 py-1 font-medium focus:outline-none focus:border-[#003799]"
+                        className="w-full border border-slate-300 rounded px-2 py-1 font-medium focus:outline-none focus:border-[#2563EB]"
                       />
                     </td>
                     <td className="py-2.5 px-3">
@@ -425,7 +425,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
                         value={it.numero_commande}
                         onChange={(e) => handleItemChange(idx, 'numero_commande', e.target.value)}
                         placeholder="Ex: CMD-2026-001"
-                        className="w-full border border-slate-300 rounded px-2 py-1 font-mono focus:outline-none focus:border-[#003799]"
+                        className="w-full border border-slate-300 rounded px-2 py-1 font-mono focus:outline-none focus:border-[#2563EB]"
                       />
                     </td>
                     <td className="py-2.5 px-3">
@@ -434,7 +434,7 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
                         value={it.numero_commande_sap}
                         onChange={(e) => handleItemChange(idx, 'numero_commande_sap', e.target.value)}
                         placeholder="Ex: SAP-45761005"
-                        className="w-full border border-slate-300 rounded px-2 py-1 font-mono focus:outline-none focus:border-[#003799]"
+                        className="w-full border border-slate-300 rounded px-2 py-1 font-mono focus:outline-none focus:border-[#2563EB]"
                       />
                     </td>
                     <td className="py-2.5 px-3 text-right bg-blue-50/30">
@@ -445,14 +445,14 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
                         required
                         value={it.quantite_attendue}
                         onChange={(e) => handleItemChange(idx, 'quantite_attendue', parseFloat(e.target.value) || 0)}
-                        className="w-full border-2 border-blue-400 bg-white rounded px-2 py-1 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#003799]"
+                        className="w-full border-2 border-blue-400 bg-white rounded px-2 py-1 text-right font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                       />
                     </td>
                     <td className="py-2.5 px-3">
                       <select
                         value={it.unite_mesure}
                         onChange={(e) => handleItemChange(idx, 'unite_mesure', e.target.value)}
-                        className="w-full border border-slate-300 rounded px-2 py-1 bg-white font-medium focus:outline-none focus:border-[#003799]"
+                        className="w-full border border-slate-300 rounded px-2 py-1 bg-white font-medium focus:outline-none focus:border-[#2563EB]"
                       >
                         <option value="pce">pce</option>
                         <option value="kg">kg</option>
@@ -491,9 +491,9 @@ export const NewReceptionPage: React.FC<NewReceptionPageProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="px-6 py-2.5 bg-[#003799] hover:bg-[#002566] text-white rounded-lg text-xs font-bold shadow-md transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2"
+            className="px-6 py-2.5 bg-[#2563EB] hover:bg-[#1E40AF] text-white rounded-lg text-xs font-bold shadow-md transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2"
           >
-            <Send className="w-4 h-4 text-[#72D54A]" />
+            <Send className="w-4 h-4 text-[#10B981]" />
             <span>{submitting ? 'Enregistrement...' : '🚀 Valider & Envoyer au Contrôle Technique'}</span>
           </button>
         </div>
